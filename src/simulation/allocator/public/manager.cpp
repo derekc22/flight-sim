@@ -73,11 +73,11 @@ namespace allocator
 
 		bool allocation_limited = false;
 		for (Eigen::Index i = 0; i < u_unconstrained_vec.rows(); ++i) {
-			if (!input.actuator_mask[i] || util::abs(limits(i, 1) - limits(i, 0)) <= constants::eps) {
+			if (!input.actuator_mask[i] || std::abs(limits(i, 1) - limits(i, 0)) <= constants::eps) {
 				continue;
 			}
 
-			const double tolerance = constants::eps * (1.0 + util::abs(limits(i, 0)) + util::abs(limits(i, 1)));
+			const double tolerance = constants::eps * (1.0 + std::abs(limits(i, 0)) + std::abs(limits(i, 1)));
 			if (u_unconstrained_vec(i) < limits(i, 0) - tolerance ||
 				u_unconstrained_vec(i) > limits(i, 1) + tolerance) {
 				allocation_limited = true;

@@ -18,7 +18,7 @@ namespace analysis
 		std::ostringstream out;
 		out << std::fixed << std::setprecision(precision) << z.real();
 		if (z.imag() < 0.0)
-			out << " - " << util::abs(z.imag()) << "i";
+			out << " - " << std::abs(z.imag()) << "i";
 		else
 			out << " + " << z.imag() << "i";
 		return out.str();

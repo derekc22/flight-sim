@@ -7,7 +7,7 @@
 namespace sensors
 {
 
-	SensorGroundTruth build_sensor_gt(
+	SensorGroundTruth build_sensor_ground_truth(
 		const dynamics::RigidBodyState& Xt,
 		const dynamics::RigidBodyState& XEt,
 		const aerodynamics::AerodynamicState& aero_t,

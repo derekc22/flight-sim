@@ -17,8 +17,8 @@ namespace geography
 		double y = pE.data(1);
 		double z = pE.data(2);
 
-		double p = util::sqrt(x * x + y * y);
-		double r = util::sqrt(x * x + y * y + z * z);
+		double p = std::sqrt(x * x + y * y);
+		double r = std::sqrt(x * x + y * y + z * z);
 
 		// Longitude (radians)
 		Longitude lon{util::atan2(y, x)};

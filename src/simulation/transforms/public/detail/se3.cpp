@@ -19,7 +19,7 @@ namespace transforms
 	Eigen::Matrix3d R_from_H(
 		const Eigen::Matrix4d& H)
 	{
-		return H.block<3, 3>(0, 0);
+		return C_from_H(H);
 	}
 
 	Eigen::Vector3d d_from_H(

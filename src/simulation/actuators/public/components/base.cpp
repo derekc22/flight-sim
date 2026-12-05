@@ -1,6 +1,5 @@
 #include "simulation/actuators/public/components/base.hpp"
 
-#include "simulation/constants/public/scalars.hpp"
 #include "simulation/util/public/math.hpp"
 
 #include <Eigen/Dense>

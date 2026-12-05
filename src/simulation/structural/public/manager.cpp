@@ -74,7 +74,7 @@ namespace structural
 			J += j_localB + geom.mass * (d.squaredNorm() * Eigen::Matrix3d::Identity() - d * d.transpose());
 		}
 
-		if (util::abs(J.determinant()) < constants::eps) {
+		if (std::abs(J.determinant()) < constants::eps) {
 			throw std::runtime_error("structural::StructuralManager::compute_JB_G: Inertia tensor is singular");
 		}
 

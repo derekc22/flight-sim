@@ -28,7 +28,7 @@ namespace devices
 	static double apply_deadzone(
 		double value)
 	{
-		double magnitude = util::abs(value);
+		double magnitude = std::abs(value);
 		if (magnitude <= joystick_deadzone) {
 			return 0.0;
 		}

@@ -21,7 +21,7 @@ namespace atmospheric
 		const dynamics::TranslationalVelocity& v,
 		const StaticAirTemperature& T)
 	{
-		double a = util::sqrt(constants::gamma_air * constants::R_air * T.data);
+		double a = std::sqrt(constants::gamma_air * constants::R_air * T.data);
 		double M = v.data.norm() / a;
 		return {M};
 	}
@@ -40,7 +40,7 @@ namespace atmospheric
 		const StagnationAirPressure& P0,
 		const StaticAirPressure& P)
 	{
-		double M = util::sqrt((2.0 / (constants::gamma_air - 1.0)) *
+		double M = std::sqrt((2.0 / (constants::gamma_air - 1.0)) *
 			(std::pow(P0.data / P.data, (constants::gamma_air - 1.0) / constants::gamma_air) - 1.0));
 		return {M};
 	}

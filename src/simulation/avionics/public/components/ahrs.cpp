@@ -16,7 +16,7 @@ namespace avionics
 	{
 		// Mahony filter
 		dynamics::OrientationQuaternion qIB_pred = integrators::quat_kin(prev_qIB, wB_BI, dt);
-		if (util::abs(fB.data.norm() - constants::g_earth) > fB_tol) {
+		if (std::abs(fB.data.norm() - constants::g_earth) > fB_tol) {
 			return {qIB_pred};
 		}
 

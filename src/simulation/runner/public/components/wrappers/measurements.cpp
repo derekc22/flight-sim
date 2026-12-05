@@ -22,7 +22,7 @@ namespace runner
 		dynamics::RigidBodyState Yt = input.context.Xt;
 
 		// aggregate ground truth sensor data
-		sensors::SensorGroundTruth sensor_gt = sensors::build_sensor_gt(input.context.Xt,
+		sensors::SensorGroundTruth sensor_gt = sensors::build_sensor_ground_truth(input.context.Xt,
 			input.context.XEt,
 			input.context.aero_t,
 			input.context.atm_t,

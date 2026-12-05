@@ -36,7 +36,7 @@ namespace propulsion
 			propeller_assembly.diameter;
 
 		const T propeller_omega =
-			T(2.0 * constants::pi) * util::sqrt((input.thrust + T(constants::eps)) / T(omega_denominator));
+			T(2.0 * constants::pi) * std::sqrt((input.thrust + T(constants::eps)) / T(omega_denominator));
 
 		const T propeller_omega_dot = !input.steady_state && propeller_omega_t_1.has_value()
 			? (propeller_omega - T(*propeller_omega_t_1)) / input.dt

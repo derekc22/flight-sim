@@ -15,7 +15,7 @@ namespace sensors
 	 * @param[in] WB_net Net body-frame wrench supplying the force used for specific acceleration [N].
 	 * @return Ground-truth input for every modeled sensor.
 	 */
-	SensorGroundTruth build_sensor_gt(const dynamics::RigidBodyState& Xt,
+	SensorGroundTruth build_sensor_ground_truth(const dynamics::RigidBodyState& Xt,
 		const dynamics::RigidBodyState& XEt,
 		const aerodynamics::AerodynamicState& aero_t,
 		const atmospheric::StaticAtmosphericState& atm_t,
