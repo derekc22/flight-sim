@@ -39,9 +39,12 @@ namespace estimation
 		 *
 		 * @param[in] yt Measured reduced state vector.
 		 * @param[in] C Output Jacobian mapping the state estimate to the measurement.
+		 * @param[in] pred Predicted absolute reduced-state estimate and error covariance.
 		 * @return Corrected absolute reduced-state estimate and error covariance.
 		 */
-		KalmanState correct(const dynamics::StateVector_T<double>& yt, const linearization::OutputJacobian& C);
+		KalmanState correct(const dynamics::StateVector_T<double>& yt,
+			const linearization::OutputJacobian& C,
+			const KalmanState& pred);
 	};
 
 } // namespace estimation

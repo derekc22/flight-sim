@@ -17,8 +17,8 @@ namespace json
 {
 
 	std::tuple<estimation::StateEstimateErrorCovariance,
-		estimation::MeasurementNoiseCovariance,
-		estimation::ProcessNoiseCovariance>
+		estimation::ProcessNoiseCovariance,
+		estimation::MeasurementNoiseCovariance>
 	parse_kalman_filter_parameters(
 		const nlohmann::json& estimator_json)
 	{
