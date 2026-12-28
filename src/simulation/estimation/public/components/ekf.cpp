@@ -33,9 +33,8 @@ namespace estimation
 		if (!state.has_value()) {
 			state = KalmanState{.zt = yt, .Pt = params.P0};
 		} else {
-			auto [temporary, C] = predict(input, ut_1, dt);
-			state = temporary;
-			state = correct(yt, C);
+			const auto& [pred, C] = predict(input, ut_1, dt);
+			state = correct(yt, C, pred);
 		}
 
 		// EKF predicts full state, so do not add back trim state
@@ -49,7 +48,7 @@ namespace estimation
 		const actuators::ActuatorInputsVector_T<double>& ut_1,
 		double dt)
 	{
-		KalmanState prev = *state;
+		const KalmanState& prev = *state;
 
 		dynamics::State_T<double> zt_1 = dynamics::pack_state_T(prev.zt);
 		actuators::ActuatorInputs_T<double> u_actual_t_1 = actuators::pack_actuator_inputs_T(ut_1);
@@ -65,22 +64,21 @@ namespace estimation
 			linearization::linearize_operating_point(input.model, operating_point, input.conditions);
 		linearization::StateJacobian Ft = linearization::discretize_euler(lin_sol, dt).A;
 
-		StateEstimateErrorCovariance Pt_bar = Ft * prev.Pt * Ft.transpose() + params.R;
+		StateEstimateErrorCovariance Pt_bar = Ft * prev.Pt * Ft.transpose() + params.Q;
 
 		return {{.zt = zt_bar, .Pt = Pt_bar}, lin_sol.C};
 	}
 
 	KalmanState ExtendedKalmanFilter::correct(
 		const dynamics::StateVector_T<double>& yt,
-		const linearization::OutputJacobian& C)
+		const linearization::OutputJacobian& C,
+		const KalmanState& pred)
 	{
-		KalmanState pred = *state;
-
 		// C = I -> Ht = I
 		linearization::OutputJacobian Ht = C;
 
 		// Kalman gain
-		KalmanGain Kt = pred.Pt * Ht.transpose() * (Ht * pred.Pt * Ht.transpose() + params.Q).inverse();
+		KalmanGain Kt = pred.Pt * Ht.transpose() * (Ht * pred.Pt * Ht.transpose() + params.R).inverse();
 
 		// Innovation
 		// C @ zt_bar = I @ zt_bar -> h(zt_bar) = zt_bar
@@ -91,7 +89,7 @@ namespace estimation
 		constants::MatrixX_T<double, constants::nx, constants::nx> I = constants::I_T<double, constants::nx>;
 
 		StateEstimateErrorCovariance Pt =
-			(I - Kt * Ht) * pred.Pt * (I - Kt * Ht).transpose() + Kt * params.Q * Kt.transpose();
+			(I - Kt * Ht) * pred.Pt * (I - Kt * Ht).transpose() + Kt * params.R * Kt.transpose();
 
 		return {.zt = zt, .Pt = Pt};
 	}

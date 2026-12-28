@@ -45,8 +45,8 @@ namespace estimation
 
 	struct KalmanFilterParameters {
 		StateEstimateErrorCovariance P0; // initial state estimate error covariance matrix
-		MeasurementNoiseCovariance Q;	 // measurement noise covariance matrix
-		ProcessNoiseCovariance R;		 // process noise covariance matrix
+		ProcessNoiseCovariance Q;		 // process noise covariance matrix
+		MeasurementNoiseCovariance R;	 // measurement noise covariance matrix
 	};
 
 	struct LinearKalmanFilterParameters : KalmanFilterParameters {};

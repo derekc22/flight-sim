@@ -35,8 +35,8 @@ namespace estimation
 		if (!state.has_value()) {
 			state = KalmanState{.zt = yt_deviation, .Pt = params.P0};
 		} else {
-			state = predict(lin_sol_k, ut_1_deviation);
-			state = correct(yt_deviation, lin_sol_k.C);
+			const KalmanState pred = predict(lin_sol_k, ut_1_deviation);
+			state = correct(yt_deviation, lin_sol_k.C, pred);
 		}
 
 		dynamics::StateVector_T<double> x_trim = dynamics::unpack_state_T(input.operating_point.state);
@@ -52,23 +52,22 @@ namespace estimation
 		const linearization::DiscretizedLocalLinearization& lin_sol_k,
 		const actuators::ActuatorInputsVector_T<double>& ut_1)
 	{
-		KalmanState prev = *state;
+		const KalmanState& prev = *state;
 
 		dynamics::StateVector_T<double> zt_bar = lin_sol_k.A * prev.zt + lin_sol_k.B * ut_1;
 
-		StateEstimateErrorCovariance Pt_bar = lin_sol_k.A * prev.Pt * lin_sol_k.A.transpose() + params.R;
+		StateEstimateErrorCovariance Pt_bar = lin_sol_k.A * prev.Pt * lin_sol_k.A.transpose() + params.Q;
 
 		return {.zt = zt_bar, .Pt = Pt_bar};
 	}
 
 	KalmanState LinearKalmanFilter::correct(
 		const dynamics::StateVector_T<double>& yt,
-		const linearization::OutputJacobian& C)
+		const linearization::OutputJacobian& C,
+		const KalmanState& pred)
 	{
-		KalmanState pred = *state;
-
 		// Kalman gain
-		KalmanGain Kt = pred.Pt * C.transpose() * (C * pred.Pt * C.transpose() + params.Q).inverse();
+		KalmanGain Kt = pred.Pt * C.transpose() * (C * pred.Pt * C.transpose() + params.R).inverse();
 
 		// Innovation
 		dynamics::StateVector_T<double> Lt = yt - C * pred.zt;
@@ -78,7 +77,7 @@ namespace estimation
 		constants::MatrixX_T<double, constants::nx, constants::nx> I = constants::I_T<double, constants::nx>;
 
 		StateEstimateErrorCovariance Pt =
-			(I - Kt * C) * pred.Pt * (I - Kt * C).transpose() + Kt * params.Q * Kt.transpose();
+			(I - Kt * C) * pred.Pt * (I - Kt * C).transpose() + Kt * params.R * Kt.transpose();
 
 		return {.zt = zt, .Pt = Pt};
 	}
